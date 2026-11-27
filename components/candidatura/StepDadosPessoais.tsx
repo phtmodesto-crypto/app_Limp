@@ -43,6 +43,7 @@ export function StepDadosPessoais({ formData, updateFormData, onNext, onBack }: 
       telefone: formData.telefone,
       whatsapp: formData.whatsapp,
       email: formData.email,
+      bairro: formData.bairro ?? "",
       cidade: formData.cidade,
       estado: formData.estado,
     },
@@ -166,6 +167,23 @@ export function StepDadosPessoais({ formData, updateFormData, onNext, onBack }: 
           <p className="text-xs text-slate-400 mt-1">
             Usaremos este e-mail somente para comunicações sobre sua candidatura
           </p>
+        </div>
+
+        {/* Bairro */}
+        <div>
+          <label className="label-field" htmlFor="bairro">
+            Bairro <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="bairro"
+            type="text"
+            placeholder="Ex.: Feu Rosa"
+            className={`input-field ${errors.bairro ? "input-error" : ""}`}
+            {...register("bairro")}
+          />
+          {errors.bairro && (
+            <p className="error-msg">{errors.bairro.message}</p>
+          )}
         </div>
 
         {/* Cidade + Estado */}

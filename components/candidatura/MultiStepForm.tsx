@@ -22,6 +22,7 @@ export interface FormData {
   telefone: string;
   whatsapp: string;
   email: string;
+  bairro: string;
   cidade: string;
   estado: string;
   // Vaga
@@ -74,6 +75,7 @@ const defaultFormData: FormData = {
   telefone: "",
   whatsapp: "",
   email: "",
+  bairro: "",
   cidade: "",
   estado: "",
   cargo: "",

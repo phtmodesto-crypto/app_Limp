@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS "Candidatura" (
   "whatsapp"         TEXT,
   "email"            TEXT         NOT NULL,
   "cidade"           TEXT         NOT NULL,
+  "bairro"           TEXT,
   "estado"           TEXT         NOT NULL,
 
   -- Vaga pretendida

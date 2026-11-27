@@ -44,6 +44,7 @@ export interface CandidaturaRow {
   whatsapp: string | null;
   email: string;
   cidade: string;
+  bairro: string | null;
   estado: string;
   cargo: string;
   turno: string;           // JSON: string[]

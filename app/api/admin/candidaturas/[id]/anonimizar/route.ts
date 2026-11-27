@@ -32,6 +32,7 @@ export async function POST(
       whatsapp: null,
       email: `anonimizado-${id}@removido.invalid`,
       cidade: "[REMOVIDO]",
+      bairro: null,
       estado: "XX",
       experiencias: "[]",
       cursos: "[]",

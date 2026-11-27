@@ -29,6 +29,7 @@ model Candidatura {
   whatsapp     String?
   email        String
   cidade       String
+  bairro       String? // opcional: candidaturas anteriores a 11/2026 não têm
   estado       String
 
   // Vaga de interesse

@@ -135,6 +135,7 @@ export default async function CandidatoDetalhe({
         <Row label="Telefone" value={candidatura.telefone} />
         <Row label="WhatsApp" value={candidatura.whatsapp} />
         <Row label="E-mail" value={candidatura.email} />
+        <Row label="Bairro" value={candidatura.bairro} />
         <Row label="Cidade" value={candidatura.cidade} />
         <Row label="Estado" value={candidatura.estado} />
       </Section>

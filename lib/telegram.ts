@@ -9,6 +9,7 @@ export interface TelegramCandidaturaData {
   telefone: string;
   whatsapp?: string | null;
   cidade: string;
+  bairro?: string | null;
   estado: string;
   cargo: string;
   turno: string[];
@@ -107,6 +108,7 @@ function construirMensagem(data: TelegramCandidaturaData): string {
     `<b>Nascimento:</b> ${esc(isoParaBr(data.dataNasc))}`,
     `<b>Email:</b> ${esc(data.email)}`,
     `<b>Telefone:</b> ${esc(data.telefone)}${whatsapp}`,
+    ...(data.bairro ? [`<b>Bairro:</b> ${esc(data.bairro)}`] : []),
     `<b>Cidade:</b> ${esc(data.cidade)} — ${esc(data.estado)}`,
     ``,
     `💼 <b>VAGA</b>`,

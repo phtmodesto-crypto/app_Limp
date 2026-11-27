@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
       nomeCompleto: true,
       email: true,
       telefone: true,
+      bairro: true,
       cidade: true,
       estado: true,
       cargo: true,
@@ -48,7 +49,7 @@ export async function GET(request: NextRequest) {
 
   type ExportRow = {
     protocolo: string; nomeCompleto: string; email: string; telefone: string;
-    cidade: string; estado: string; cargo: string; turno: string;
+    bairro: string | null; cidade: string; estado: string; cargo: string; turno: string;
     pretensaoSalarial: number | null; escolaridade: string;
     pontuacaoTotal: number; classificacao: string; status: string;
     curriculoUrl: string | null; lgpdDataHora: Date; createdAt: Date;
@@ -58,6 +59,7 @@ export async function GET(request: NextRequest) {
     Nome: c.nomeCompleto,
     "E-mail": c.email,
     Telefone: c.telefone,
+    Bairro: c.bairro ?? "",
     Cidade: c.cidade,
     Estado: c.estado,
     Cargo: c.cargo,

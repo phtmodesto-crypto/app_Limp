@@ -38,6 +38,7 @@ type CandidatoRow = {
   email: string;
   telefone: string;
   cidade: string;
+  bairro: string | null;
   estado: string;
   cargo: string;
   pontuacaoTotal: number;
@@ -84,6 +85,7 @@ async function getCandidatos(searchParams: Record<string, string>) {
         email: true,
         telefone: true,
         cidade: true,
+        bairro: true,
         estado: true,
         cargo: true,
         pontuacaoTotal: true,
@@ -158,14 +160,14 @@ export default async function CandidatosPage({
             </div>
           </div>
 
-          <div className="min-w-[160px]">
+          <div className="min-w-[200px]">
             <label className="label-field text-xs">Local</label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 name="local"
                 type="text"
-                placeholder="Cidade ou estado"
+                placeholder="Cidade, bairro ou estado"
                 defaultValue={params.local || ""}
                 className="input-field pl-9 py-2 text-sm"
               />
@@ -265,7 +267,7 @@ export default async function CandidatosPage({
                     </td>
                     <td className="px-4 py-3 text-slate-600 text-xs hidden sm:table-cell">{c.cargo}</td>
                     <td className="px-4 py-3 text-slate-500 text-xs hidden md:table-cell">
-                      {c.cidade}/{c.estado}
+                      {c.bairro ? `${c.bairro} · ` : ""}{c.cidade}/{c.estado}
                     </td>
                     <td className="px-4 py-3 text-right font-bold text-navy-600">
                       {c.pontuacaoTotal.toFixed(1)}

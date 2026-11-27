@@ -10,6 +10,7 @@ Execute os arquivos abaixo **na ordem indicada** no SQL Editor do Supabase.
 | 2º | `02_seguranca_rls.sql` | Ativa RLS e bloqueia acesso público |
 | 3º | `03_storage_bucket.sql` | Cria o bucket privado de currículos |
 | 4º | `04_admin_inicial.sql` | Cria o primeiro usuário administrador |
+| 5º | `05_bairro.sql` | Adiciona o bairro do candidato (só para bancos criados antes de 11/2026) |
 
 ## Como rodar
 

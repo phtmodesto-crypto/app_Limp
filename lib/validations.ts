@@ -89,6 +89,8 @@ export const candidaturaSchema = z.object({
     .or(z.literal("")),
   email: z.string().email("E-mail inválido"),
   cidade: z.string().min(2, "Cidade obrigatória"),
+  // Opcional na API: quem abriu o formulário antes do campo existir ainda consegue enviar
+  bairro: z.string().trim().max(100, "Máximo de 100 caracteres").optional(),
   estado: z.string().length(2, "Selecione o estado"),
 
   // Vaga
@@ -134,7 +136,14 @@ export const stepDadosPessoaisSchema = candidaturaSchema
     cidade: true,
     estado: true,
   })
-  .extend({ dataNasc: dataNascSchema(brParaIso) });
+  .extend({
+    dataNasc: dataNascSchema(brParaIso),
+    bairro: z
+      .string({ required_error: "Informe o bairro" })
+      .trim()
+      .min(2, "Informe o bairro")
+      .max(100, "Máximo de 100 caracteres"),
+  });
 
 export const stepVagaSchema = candidaturaSchema.pick({
   cargo: true,

@@ -69,6 +69,7 @@ export function StepRevisao({
           <Row label="Telefone" value={formData.telefone} />
           {formData.whatsapp && <Row label="WhatsApp" value={formData.whatsapp} />}
           <Row label="E-mail" value={formData.email} />
+          <Row label="Bairro" value={formData.bairro} />
           <Row label="Localização" value={`${formData.cidade} — ${formData.estado}`} />
         </Section>
 
